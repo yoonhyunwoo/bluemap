@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>bluemap — 서울 미식 지도</title>
+  <meta name="description" content="미쉐린 가이드 서울 177곳을 한 장의 지도에. 스타·빕 구르망·선정 레스토랑.">
+  <meta name="theme-color" content="#C41E25">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Noto+Serif+KR:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="map" aria-label="레스토랑 지도"></div>
+
+  <header class="masthead" id="masthead">
+    <div class="masthead-row">
+      <h1 class="brand">bluemap<span class="brand-edition">Seoul Edition</span></h1>
+      <button class="btn-icon" id="btn-about" aria-label="정보">ⓘ</button>
+    </div>
+    <div class="search-row">
+      <input type="search" id="search" placeholder="식당 이름·요리 검색" autocomplete="off" aria-label="검색">
+      <button class="btn-icon btn-locate" id="btn-locate" aria-label="내 주변">◎</button>
+    </div>
+    <nav class="chips" id="chips" aria-label="등급 필터"></nav>
+    <p class="status" id="status"></p>
+  </header>
+
+  <aside class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-body">
+      <p class="sheet-distinction" id="sheet-distinction"></p>
+      <h2 class="sheet-name" id="sheet-name"></h2>
+      <p class="sheet-meta" id="sheet-meta"></p>
+      <div class="sheet-actions">
+        <a class="btn-action btn-primary" id="link-michelin" target="_blank" rel="noopener">미쉐린 가이드 ↗</a>
+        <a class="btn-action" id="link-kakao" target="_blank" rel="noopener">카카오맵 길찾기</a>
+        <a class="btn-action" id="link-naver" target="_blank" rel="noopener">네이버지도 검색</a>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="sheet about" id="about" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-body">
+      <p class="sheet-distinction">ABOUT</p>
+      <h2 class="sheet-name">bluemap</h2>
+      <p class="sheet-meta about-text">
+        미쉐린 가이드 서울 전체 등재 식당을 표시합니다.<br>
+        3스타 1곳 · 2스타 10곳 · 1스타 31곳 · 빕 구르망 51곳 · 선정 84곳.<br>
+        데이터 기준일 <span id="about-updated"></span> · 출처 guide.michelin.com
+      </p>
+    </div>
+  </aside>
+
+  <script src="./vendor/leaflet/leaflet.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

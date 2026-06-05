@@ -1,0 +1,330 @@
+/* bluemap — 레드 가이드북 에디토리얼 */
+
+:root {
+  --red: #C41E25;
+  --red-deep: #9A161C;
+  --paper: #FAF6EF;
+  --paper-warm: #F3EDE0;
+  --ink: #1E1B16;
+  --ink-soft: #6B6357;
+  --hairline: rgba(30, 27, 22, 0.18);
+  --gold: #B98A2F;
+  --bib: #D2622A;
+  --olive: #8A8273;
+  --shadow: 0 2px 6px rgba(30, 27, 22, 0.10), 0 12px 32px rgba(30, 27, 22, 0.14);
+  --serif: "Fraunces", "Noto Serif KR", serif;
+  --sans: "IBM Plex Sans KR", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; overscroll-behavior: none; }
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+#map {
+  position: fixed;
+  inset: 0;
+  background: #E8E4D8;
+}
+
+/* ── masthead: 떠 있는 가이드북 표지 ───────────────────── */
+
+.masthead {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  left: 10px;
+  right: 10px;
+  z-index: 1000;
+  background:
+    radial-gradient(circle at 8% -20%, rgba(196, 30, 37, 0.05), transparent 50%),
+    var(--paper);
+  border: 1px solid var(--hairline);
+  border-top: 3px solid var(--red);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  padding: 12px 14px 10px;
+  max-width: 430px;
+  animation: masthead-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes masthead-in {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.masthead-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.015em;
+  color: var(--red);
+}
+
+.brand-edition {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-left: 8px;
+  vertical-align: 2px;
+}
+
+.search-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+#search {
+  flex: 1;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--paper-warm);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  padding: 9px 12px;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+#search:focus { border-color: var(--red); }
+#search::placeholder { color: var(--ink-soft); }
+
+.btn-icon {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ink-soft);
+  background: var(--paper-warm);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.btn-icon:active { color: var(--red); border-color: var(--red); }
+
+#btn-about {
+  width: auto; height: auto;
+  border: none; background: none;
+  font-size: 14px;
+}
+
+/* ── 필터 칩 ───────────────────────────────────────────── */
+
+.chips {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chips::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex: none;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 6px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  animation: chip-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 55ms + 150ms);
+}
+
+@keyframes chip-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.chip .dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  margin-right: 5px;
+  background: var(--c, var(--ink));
+}
+
+.chip.on {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.chip.on .dot { outline: 1.5px solid rgba(250, 246, 239, 0.55); outline-offset: 1px; }
+
+.status {
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 마커: 등급 메달리온 ───────────────────────────────── */
+
+.medal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--mc, var(--red));
+  color: var(--mc, var(--red));
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.08em;
+  box-shadow: 0 1px 3px rgba(30, 27, 22, 0.35);
+  transition: transform 0.12s;
+}
+
+.leaflet-marker-icon:hover .medal { transform: scale(1.18); }
+
+.medal.star3 { font-size: 8.5px; border-width: 2.5px; background: #FBF3DC; }
+.medal.star2 { font-size: 9.5px; }
+.medal.bib { font-size: 10px; font-weight: 600; }
+.medal.sel {
+  background: var(--paper-warm);
+  font-size: 0;
+}
+.medal.sel::after {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--olive);
+}
+
+.medal.active { transform: scale(1.25); box-shadow: 0 0 0 3px rgba(196,30,37,.25), 0 2px 6px rgba(30,27,22,.4); }
+
+/* ── 바텀시트 ─────────────────────────────────────────── */
+
+.sheet {
+  position: fixed;
+  left: 0; right: 0;
+  bottom: 0;
+  z-index: 1100;
+  background: var(--paper);
+  border-top: 3px solid var(--red);
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -8px 40px rgba(30, 27, 22, 0.25);
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateY(105%);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.sheet.open { transform: none; }
+
+.sheet-handle {
+  width: 40px; height: 4px;
+  border-radius: 2px;
+  background: var(--hairline);
+  margin: 10px auto 2px;
+}
+
+.sheet-body { padding: 10px 22px 6px; }
+
+.sheet-distinction {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dc, var(--red));
+}
+
+.sheet-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.15;
+  margin-top: 6px;
+  letter-spacing: -0.01em;
+}
+
+.sheet-meta {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sheet-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-action {
+  flex: 1 1 auto;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  padding: 11px 10px;
+  min-width: 124px;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.btn-action:active { border-color: var(--red); color: var(--red); }
+
+.btn-primary {
+  color: var(--paper);
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.btn-primary:active { background: var(--red-deep); color: var(--paper); }
+
+.about-text { line-height: 1.7; padding-bottom: 4px; border-bottom: none; }
+
+/* ── leaflet 보정 ─────────────────────────────────────── */
+
+.leaflet-control-attribution {
+  font-family: var(--sans);
+  font-size: 9px;
+  background: rgba(250, 246, 239, 0.85) !important;
+  color: var(--ink-soft);
+}
+
+.leaflet-control-zoom { display: none; }
+
+@media (min-width: 700px) {
+  .leaflet-control-zoom { display: block; }
+  .leaflet-control-zoom a {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--hairline);
+  }
+}
